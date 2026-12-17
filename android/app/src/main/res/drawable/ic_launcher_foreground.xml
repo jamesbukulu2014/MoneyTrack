@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Card peeking out of the wallet -->
+    <path
+        android:fillColor="#D9FFFFFF"
+        android:pathData="M36,26h32c3.3,0 6,2.7 6,6v6c0,3.3 -2.7,6 -6,6H36c-3.3,0 -6,-2.7 -6,-6v-6c0,-3.3 2.7,-6 6,-6z" />
+    <!-- Body with a clasp cut out -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M33,40h42c4.4,0 8,3.6 8,8v24c0,4.4 -3.6,8 -8,8H33c-4.4,0 -8,-3.6 -8,-8V48c0,-4.4 3.6,-8 8,-8zM62,52h18c4.4,0 8,3.6 8,8s-3.6,8 -8,8H62c-4.4,0 -8,-3.6 -8,-8s3.6,-8 8,-8z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M78,57.2a2.8,2.8 0,1 1,0 5.6a2.8,2.8 0,1 1,0 -5.6z" />
+    <path android:pathData="M79,29m-12,0a12,12 0,1 1,24 0a12,12 0,1 1,-24 0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="74"
+                android:centerY="24"
+                android:gradientRadius="16">
+                <item android:offset="0" android:color="#FFFFF1C2" />
+                <item android:offset="0.62" android:color="#FFF6C445" />
+                <item android:offset="1" android:color="#FFE09A16" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#99FFFFFF"
+        android:strokeWidth="1.5"
+        android:pathData="M79,21.5a7.5,7.5 0,1 1,0 15a7.5,7.5 0,1 1,0 -15z" />
+</vector>
