@@ -144,12 +144,17 @@ List<int> roundedPercents(List<int> values) {
 const spendGroupOrder = [
   'Food & Drinks',
   'Transport',
+  'Phone',
   'Shopping',
   'Utilities',
+  'Home',
   'Entertainment',
   'Rent',
   'Health',
   'Education',
+  'Family',
+  'Travel',
+  'Finance',
   'Other',
 ];
 

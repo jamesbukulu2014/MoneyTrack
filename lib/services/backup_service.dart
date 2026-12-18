@@ -336,7 +336,7 @@ Uint8List encodeReport(AppData data, {required DateTime now, required int months
         [
           TextCellValue(dateToJson(tx.date)),
           TextCellValue(tx.type.name),
-          TextCellValue(data.categoryById(tx.categoryId)?.name ?? 'Unknown'),
+          TextCellValue(transactionTitle(tx, data.categoryById(tx.categoryId))),
           TextCellValue(data.categoryById(tx.categoryId)?.group ?? 'Other'),
           TextCellValue(data.accountById(tx.accountId)?.name ?? 'Unknown'),
           IntCellValue(tx.amount),

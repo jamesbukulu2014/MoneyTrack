@@ -25,11 +25,9 @@ Everything lives in one local record (`moneytrack.v1` in the app's private prefe
 
 - profile, accounts, transactions, categories, goals, bills, and settings
 - the last tab and screen, including a half-finished transaction
-- the sample-data banner choice
+- the currency, budget, and notification choices
 
-Closing the app and opening it again returns to that screen with the same books. Logging out keeps the books and shows the welcome screen. Delete all data in Settings is the way to wipe the record. Data & Backup exports and imports an Excel workbook (.xlsx).
-
-The first account includes sample books so the home screen has something to show. Remove them from Settings when you want only your own entries. Editing a sample item keeps that item.
+Closing the app and opening it again returns to that screen with the same books. A new account starts empty. Income and expense categories are ready, and Other or Other income lets you write a name that shows on the transaction. Logging out keeps the books and shows the welcome screen. Delete all data in Settings is the way to wipe the record. Data & Backup exports and imports an Excel workbook (.xlsx).
 
 ## Release build
 
@@ -64,6 +62,6 @@ Suggested listing copy:
 
 - Title: MoneyTrack
 - Short description: Track income, expenses, budgets, goals, and bills. Free and offline.
-- Full description: MoneyTrack keeps a simple record of money in and money out, a monthly budget, savings goals, bill reminders, and financial reports for the last 6 months or the last year. Amounts start in Tanzanian shillings, and you can change the currency symbol in Settings. The numbers are not converted. Your books stay on the phone. Export an Excel backup when you want a copy, import it when you want those books back, and export a financial report as an Excel workbook. The app is free, with every feature included. There are no ads and no in-app purchases.
+- Full description: MoneyTrack keeps a simple record of money in and money out, a monthly budget, savings goals, bill reminders, and financial reports for the last 6 months or the last year. Income and expenses have everyday categories, and Other lets you write a name that shows on the transaction. Amounts start in Tanzanian shillings, and you can change the currency symbol in Settings. The numbers are not converted. A new account starts empty, and the books stay on the phone. Export an Excel backup when you want a copy, import it when you want those books back, and export a financial report as an Excel workbook. The app is free, with every feature included. There are no ads and no in-app purchases.
 
 Regenerate the icons after a visual change with `swift tool/render_logo.swift`.

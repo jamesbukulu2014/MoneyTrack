@@ -31,6 +31,11 @@ class HelpScreen extends StatelessWidget {
               'A new account starts with no transactions, goals, or reminders. Add your own from the plus button. Older example books, if this phone still has them, can be removed in Settings.',
         ),
         const _Faq(
+          question: 'What if my category is not in the list?',
+          answer:
+              'Choose Other for an expense, or Other income for money coming in, then write the name. That name is what you see on the transaction. The other everyday categories are already there for salary, business, food, transport, bills, and the rest.',
+        ),
+        const _Faq(
           question: 'Which currency does MoneyTrack use?',
           answer:
               'Tanzanian shillings to start. Change it in Settings. The symbol updates everywhere, and the numbers stay as you entered them.',
@@ -99,5 +104,5 @@ Notifications
 If you allow notifications, reminders are scheduled on the device. MoneyTrack does not use them to collect data.
 
 Your choices
-You can edit or delete transactions, remove sample data, log out, or delete all data from Settings.
+You can edit or delete transactions, log out, or delete all data from Settings.
 ''';

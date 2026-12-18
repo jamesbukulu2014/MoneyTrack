@@ -29,7 +29,7 @@ class AppController extends ChangeNotifier {
     try {
       final stored = await _repository.load();
       data = stored ?? AppData.empty();
-      final stripped = _withoutSample(_stripSecurity(data));
+      final stripped = _withCatalog(_withoutSample(_stripSecurity(data)));
       if (!identical(stripped, data)) {
         data = stripped;
         persist = true;
@@ -470,6 +470,28 @@ class AppController extends ChangeNotifier {
 
   bool _keepEntry(String id, bool sample) => !sample && !id.startsWith('seed-');
 
+  AppData _withCatalog(AppData source) {
+    if (source.categories.isEmpty) return source;
+    final byId = {for (final category in source.categories) category.id: category};
+    final known = {for (final category in defaultCategories) category.id: true};
+    final merged = [
+      for (final category in defaultCategories) byId[category.id] ?? category,
+      for (final category in source.categories)
+        if (!known.containsKey(category.id)) category,
+    ];
+    if (merged.length == source.categories.length) {
+      var same = true;
+      for (var i = 0; i < merged.length; i++) {
+        if (merged[i].id != source.categories[i].id) {
+          same = false;
+          break;
+        }
+      }
+      if (same) return source;
+    }
+    return source.copyWith(categories: merged);
+  }
+
   AppData _stripSecurity(AppData source) {
     final settings = source.settings;
     if (!settings.pinEnabled &&
@@ -501,5 +523,12 @@ class AppController extends ChangeNotifier {
 }
 
 List<Category> categoriesFor(AppData data, CategoryKind kind) {
-  return data.categories.where((category) => category.kind == kind).toList();
+  final otherId = kind == CategoryKind.income ? 'other_income' : 'other';
+  final items = data.categories.where((category) => category.kind == kind);
+  return [
+    for (final category in items)
+      if (category.id != otherId) category,
+    for (final category in items)
+      if (category.id == otherId) category,
+  ];
 }

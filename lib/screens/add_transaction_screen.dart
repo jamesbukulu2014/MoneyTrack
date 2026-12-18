@@ -63,6 +63,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
     );
     final category = app.data.categoryById(_categoryId ?? '');
     final account = app.data.accountById(_accountId ?? '');
+    final naming = categoryTakesName(_categoryId ?? '');
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -116,13 +117,20 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
           onTap: () => _pickAccount(app.data.accounts),
         ),
         const SizedBox(height: 8),
-        Text('Note (optional)', style: TextStyle(color: palette.muted, fontWeight: FontWeight.w600)),
+        Text(
+          naming
+              ? (_type == TransactionType.income ? 'Name this income' : 'Name this expense')
+              : 'Note (optional)',
+          style: TextStyle(color: palette.muted, fontWeight: FontWeight.w600),
+        ),
         const SizedBox(height: 8),
         TextField(
           controller: _note,
           textCapitalization: TextCapitalization.sentences,
           decoration: InputDecoration(
-            hintText: 'e.g. Lunch with friends',
+            hintText: naming
+                ? (_type == TransactionType.income ? 'e.g. Side work' : 'e.g. Wedding contribution')
+                : 'e.g. Lunch with friends',
             filled: true,
             fillColor: palette.field,
             enabledBorder: OutlineInputBorder(
@@ -185,33 +193,74 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
       showDragHandle: true,
       isScrollControlled: true,
       builder: (context) {
-        return SafeArea(
-          child: ListView(
-            shrinkWrap: true,
-            children: [
-              for (final category in categories)
-                ListTile(
-                  leading: IconBubble(iconKey: category.iconKey, color: category.color, size: 40),
-                  title: Text(category.name),
-                  onTap: () => Navigator.pop(context, category.id),
+        var query = '';
+        return StatefulBuilder(
+          builder: (context, setSheetState) {
+            final q = query.trim().toLowerCase();
+            final visible = q.isEmpty
+                ? categories
+                : categories.where((category) => category.name.toLowerCase().contains(q)).toList();
+            final palette = context.palette;
+            return Padding(
+              padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+              child: SafeArea(
+                child: SizedBox(
+                  height: MediaQuery.sizeOf(context).height * 0.72,
+                  child: Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                        child: TextField(
+                          decoration: const InputDecoration(hintText: 'Search categories'),
+                          onChanged: (value) => setSheetState(() => query = value),
+                        ),
+                      ),
+                      Expanded(
+                        child: ListView(
+                          children: [
+                            for (final category in visible)
+                              ListTile(
+                                leading: IconBubble(
+                                  iconKey: category.iconKey,
+                                  color: category.color,
+                                  size: 40,
+                                ),
+                                title: Text(category.name),
+                                subtitle: categoryTakesName(category.id)
+                                    ? Text(
+                                        category.id == 'other_income'
+                                            ? 'Write your own name. It shows on the income.'
+                                            : 'Write your own name. It shows on the expense.',
+                                        style: TextStyle(color: palette.muted, fontSize: 12),
+                                      )
+                                    : null,
+                                onTap: () => Navigator.pop(context, category.id),
+                              ),
+                            if (q.isEmpty)
+                              ListTile(
+                                leading: const Icon(Icons.add_rounded),
+                                title: const Text('Add category'),
+                                onTap: () async {
+                                  final name = await askText(context, title: 'New category', label: 'Name');
+                                  if (name == null || name.trim().isEmpty || !context.mounted) return;
+                                  await app.addCategory(
+                                    name: name,
+                                    kind: _type == TransactionType.income
+                                        ? CategoryKind.income
+                                        : CategoryKind.expense,
+                                  );
+                                  if (context.mounted) Navigator.pop(context);
+                                },
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ListTile(
-                leading: const Icon(Icons.add_rounded),
-                title: const Text('Add category'),
-                onTap: () async {
-                  final name = await askText(context, title: 'New category', label: 'Name');
-                  if (name == null || name.trim().isEmpty || !context.mounted) return;
-                  await app.addCategory(
-                    name: name,
-                    kind: _type == TransactionType.income
-                        ? CategoryKind.income
-                        : CategoryKind.expense,
-                  );
-                  if (context.mounted) Navigator.pop(context);
-                },
               ),
-            ],
-          ),
+            );
+          },
         );
       },
     );
@@ -280,6 +329,15 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
     }
     if (_categoryId == null || _accountId == null) {
       showMessage(context, 'Choose a category and an account.');
+      return;
+    }
+    if (categoryTakesName(_categoryId!) && _note.text.trim().isEmpty) {
+      showMessage(
+        context,
+        _type == TransactionType.income
+            ? 'Write what this income was, so it shows in your transactions.'
+            : 'Write what this expense was, so it shows in your transactions.',
+      );
       return;
     }
     setState(() => _saving = true);

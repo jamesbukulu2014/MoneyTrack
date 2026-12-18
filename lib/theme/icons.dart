@@ -4,12 +4,52 @@ IconData iconFor(String key) {
   switch (key) {
     case 'food':
       return Icons.restaurant_rounded;
+    case 'groceries':
+      return Icons.shopping_cart_rounded;
     case 'transport':
-      return Icons.directions_car_filled_rounded;
+      return Icons.directions_bus_rounded;
+    case 'fuel':
+      return Icons.local_gas_station_rounded;
+    case 'airtime':
+      return Icons.sim_card_rounded;
     case 'shopping':
       return Icons.shopping_bag_rounded;
+    case 'clothing':
+      return Icons.checkroom_rounded;
     case 'salary':
       return Icons.payments_rounded;
+    case 'wages':
+      return Icons.work_rounded;
+    case 'bonus':
+      return Icons.star_rounded;
+    case 'commission':
+      return Icons.percent_rounded;
+    case 'tips':
+      return Icons.volunteer_activism_rounded;
+    case 'allowance':
+      return Icons.account_balance_wallet_rounded;
+    case 'pension':
+      return Icons.elderly_rounded;
+    case 'sales':
+      return Icons.point_of_sale_rounded;
+    case 'freelance':
+      return Icons.laptop_mac_rounded;
+    case 'farming':
+      return Icons.grass_rounded;
+    case 'rental':
+      return Icons.villa_rounded;
+    case 'investment':
+      return Icons.trending_up_rounded;
+    case 'interest':
+      return Icons.savings_rounded;
+    case 'prize':
+      return Icons.emoji_events_rounded;
+    case 'refund':
+      return Icons.replay_rounded;
+    case 'reimbursement':
+      return Icons.receipt_rounded;
+    case 'grant':
+      return Icons.school_rounded;
     case 'electricity':
       return Icons.bolt_rounded;
     case 'internet':
@@ -18,6 +58,30 @@ IconData iconFor(String key) {
       return Icons.movie_rounded;
     case 'utilities':
       return Icons.water_drop_rounded;
+    case 'water':
+      return Icons.water_rounded;
+    case 'household':
+      return Icons.chair_rounded;
+    case 'repairs':
+      return Icons.handyman_rounded;
+    case 'subscriptions':
+      return Icons.subscriptions_rounded;
+    case 'personal':
+      return Icons.spa_rounded;
+    case 'fitness':
+      return Icons.fitness_center_rounded;
+    case 'childcare':
+      return Icons.child_care_rounded;
+    case 'family':
+      return Icons.family_restroom_rounded;
+    case 'charity':
+      return Icons.volunteer_activism_rounded;
+    case 'insurance':
+      return Icons.health_and_safety_rounded;
+    case 'fees':
+      return Icons.receipt_long_rounded;
+    case 'pets':
+      return Icons.pets_rounded;
     case 'rent':
       return Icons.home_rounded;
     case 'health':

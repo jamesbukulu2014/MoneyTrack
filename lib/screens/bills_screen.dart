@@ -141,6 +141,7 @@ class _BillsScreenState extends State<BillsScreen> {
                     ),
                     DropdownButtonFormField<String>(
                       value: app.data.categoryById(categoryId) == null ? null : categoryId,
+                      menuMaxHeight: 320,
                       decoration: const InputDecoration(labelText: 'Category'),
                       items: [
                         for (final category in categoriesFor(app.data, CategoryKind.expense))

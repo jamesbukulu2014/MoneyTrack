@@ -193,6 +193,17 @@ class MoneyTx {
   }
 }
 
+bool categoryTakesName(String id) => id == 'other' || id == 'other_income';
+
+String transactionTitle(MoneyTx tx, Category? category) {
+  final written = tx.note.trim();
+  if (categoryTakesName(category?.id ?? tx.categoryId) && written.isNotEmpty) {
+    return written;
+  }
+  if (category != null) return category.name;
+  return tx.type == TransactionType.income ? 'Income' : 'Expense';
+}
+
 class SavingsGoal {
   const SavingsGoal({
     required this.id,

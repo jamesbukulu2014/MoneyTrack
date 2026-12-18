@@ -46,6 +46,32 @@ void main() {
     expect(slices.fold<int>(0, (sum, slice) => sum + slice.percent), 100);
   });
 
+  test('an Other expense uses the written name in the transaction list', () {
+    final category = data.categories.firstWhere((item) => item.id == 'other');
+    final named = MoneyTx(
+      id: 'tx-other',
+      type: TransactionType.expense,
+      amount: 2500,
+      categoryId: 'other',
+      accountId: 'cash',
+      date: DateTime(2026, 12, 18),
+      note: 'Wedding contribution',
+      sequence: 1,
+      sample: false,
+    );
+    expect(transactionTitle(named, category), 'Wedding contribution');
+    expect(transactionTitle(named.copyWith(note: '  '), category), 'Other');
+    final income = named.copyWith(
+      type: TransactionType.income,
+      categoryId: 'other_income',
+      note: 'Side work',
+    );
+    final otherIncome = data.categories.firstWhere((item) => item.id == 'other_income');
+    expect(transactionTitle(income, otherIncome), 'Side work');
+    expect(data.categories.where((item) => item.kind == CategoryKind.expense).length, greaterThan(20));
+    expect(data.categories.where((item) => item.kind == CategoryKind.income).length, greaterThan(15));
+  });
+
   test('today spending, goals, and upcoming bills are ready to show', () {
     final today = data.transactions.where(
       (tx) => tx.type == TransactionType.expense && tx.date == DateTime(2026, 12, 17),

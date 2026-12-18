@@ -405,7 +405,9 @@ class _TodayRow extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: Text(
-              category?.name ?? 'Expense',
+              transactionTitle(tx, category),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(color: palette.text, fontWeight: FontWeight.w700),
             ),
           ),

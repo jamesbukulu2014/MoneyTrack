@@ -182,6 +182,29 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
     );
   }
 
+  void _setFilterType(
+    TransactionType? type,
+    void Function(void Function()) setSheet,
+    AppData data,
+  ) {
+    setSheet(() {
+      _type = type;
+      if (_categoryId == null || type == null) return;
+      final category = data.categoryById(_categoryId!);
+      final kind = type == TransactionType.income ? CategoryKind.income : CategoryKind.expense;
+      if (category?.kind != kind) _categoryId = null;
+    });
+  }
+
+  List<Category> _filterCategories(AppData data) {
+    if (_type == TransactionType.income) return categoriesFor(data, CategoryKind.income);
+    if (_type == TransactionType.expense) return categoriesFor(data, CategoryKind.expense);
+    return [
+      ...categoriesFor(data, CategoryKind.income),
+      ...categoriesFor(data, CategoryKind.expense),
+    ];
+  }
+
   Future<void> _openFilters(AppData data) async {
     await showModalBottomSheet<void>(
       context: context,
@@ -209,23 +232,31 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                     Wrap(
                       spacing: 8,
                       children: [
-                        _chip('All', _type == null, () => setSheet(() => _type = null)),
+                        _chip('All', _type == null, () => _setFilterType(null, setSheet, data)),
                         _chip('Income', _type == TransactionType.income, () {
-                          setSheet(() => _type = TransactionType.income);
+                          _setFilterType(TransactionType.income, setSheet, data);
                         }),
                         _chip('Expense', _type == TransactionType.expense, () {
-                          setSheet(() => _type = TransactionType.expense);
+                          _setFilterType(TransactionType.expense, setSheet, data);
                         }),
                       ],
                     ),
                     const SizedBox(height: 12),
                     DropdownButtonFormField<String?>(
                       value: _categoryId,
+                      menuMaxHeight: 320,
                       decoration: const InputDecoration(labelText: 'Category'),
                       items: [
                         const DropdownMenuItem(value: null, child: Text('All categories')),
-                        for (final category in data.categories)
-                          DropdownMenuItem(value: category.id, child: Text(category.name)),
+                        for (final category in _filterCategories(data))
+                          DropdownMenuItem(
+                            value: category.id,
+                            child: Text(
+                              _type == null
+                                  ? '${category.kind == CategoryKind.income ? 'Income' : 'Expense'} · ${category.name}'
+                                  : category.name,
+                            ),
+                          ),
                       ],
                       onChanged: (value) => setSheet(() => _categoryId = value),
                     ),
@@ -332,18 +363,21 @@ class _TxTile extends StatelessWidget {
     final palette = context.palette;
     final income = tx.type == TransactionType.income;
     final color = income ? AppColors.income : AppColors.expense;
+    final named = categoryTakesName(tx.categoryId) && tx.note.trim().isNotEmpty;
     return ListTile(
       contentPadding: EdgeInsets.zero,
       onTap: onTap,
       leading: IconBubble(iconKey: category?.iconKey ?? 'other', color: category?.color ?? 0xFF94A3B8),
       title: Text(
-        category?.name ?? 'Transaction',
+        transactionTitle(tx, category),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(color: palette.text, fontWeight: FontWeight.w700),
       ),
       subtitle: Text(
-        '${income ? 'Income' : 'Expense'} · ${formatDay(tx.date)}',
+        named
+            ? '${category?.name ?? 'Other'} · ${formatDay(tx.date)}'
+            : '${income ? 'Income' : 'Expense'} · ${formatDay(tx.date)}',
         style: TextStyle(color: income ? AppColors.income : AppColors.expense),
       ),
       trailing: ConstrainedBox(
