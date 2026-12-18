@@ -371,7 +371,9 @@ class _RemainingCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '$percent% of ${context.money(budget)} used',
+                  budget <= 0
+                      ? 'Set a monthly budget when you are ready.'
+                      : '$percent% of ${context.money(budget)} used',
                   style: TextStyle(color: palette.muted, fontSize: 12),
                 ),
               ],

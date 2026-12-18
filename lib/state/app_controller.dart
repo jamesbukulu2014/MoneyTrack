@@ -4,7 +4,7 @@ import '../core/currency.dart';
 import '../core/format.dart';
 import '../core/ids.dart';
 import '../data/repository.dart';
-import '../data/seed.dart';
+import '../data/catalog.dart';
 import '../models/models.dart';
 import '../services/backup_service.dart';
 import '../services/bill_notifier.dart';
@@ -29,7 +29,7 @@ class AppController extends ChangeNotifier {
     try {
       final stored = await _repository.load();
       data = stored ?? AppData.empty();
-      final stripped = _stripSecurity(data);
+      final stripped = _withoutSample(_stripSecurity(data));
       if (!identical(stripped, data)) {
         data = stripped;
         persist = true;
@@ -75,12 +75,23 @@ class AppController extends ChangeNotifier {
     required String name,
     required String email,
   }) async {
-    final seeded = buildSeed(
-      name: name.trim(),
-      email: email.trim(),
-      now: DateTime.now(),
+    await _commit(
+      AppData(
+        schema: 1,
+        profile: Profile(
+          name: name.trim(),
+          email: email.trim(),
+          onboarded: true,
+        ),
+        settings: Settings.defaults.copyWith(monthlyBudget: 0),
+        session: Session.fresh,
+        accounts: defaultAccounts,
+        categories: defaultCategories,
+        transactions: const [],
+        goals: const [],
+        bills: const [],
+      ),
     );
-    await _commit(seeded);
   }
 
   Future<void> enterExisting() async {
@@ -102,9 +113,9 @@ class AppController extends ChangeNotifier {
   Future<void> removeSampleData() async {
     await _commit(
       data.copyWith(
-        transactions: data.transactions.where((tx) => !tx.sample).toList(),
-        goals: data.goals.where((goal) => !goal.sample).toList(),
-        bills: data.bills.where((bill) => !bill.sample).toList(),
+        transactions: data.transactions.where((tx) => _keepEntry(tx.id, tx.sample)).toList(),
+        goals: data.goals.where((goal) => _keepEntry(goal.id, goal.sample)).toList(),
+        bills: data.bills.where((bill) => _keepEntry(bill.id, bill.sample)).toList(),
         settings: data.settings.copyWith(sampleBannerDismissed: true),
       ),
     );
@@ -436,6 +447,28 @@ class AppController extends ChangeNotifier {
     if (!data.profile.onboarded || data.session.loggedOut) return;
     await openPage(AppPage.bills);
   }
+
+  AppData _withoutSample(AppData source) {
+    final transactions = source.transactions.where((tx) => _keepEntry(tx.id, tx.sample)).toList();
+    final goals = source.goals.where((goal) => _keepEntry(goal.id, goal.sample)).toList();
+    final bills = source.bills.where((bill) => _keepEntry(bill.id, bill.sample)).toList();
+    final changed = transactions.length != source.transactions.length ||
+        goals.length != source.goals.length ||
+        bills.length != source.bills.length;
+    if (!changed) return source;
+    var settings = source.settings.copyWith(sampleBannerDismissed: true);
+    if (transactions.isEmpty && settings.monthlyBudget == 1000000) {
+      settings = settings.copyWith(monthlyBudget: 0);
+    }
+    return source.copyWith(
+      transactions: transactions,
+      goals: goals,
+      bills: bills,
+      settings: settings,
+    );
+  }
+
+  bool _keepEntry(String id, bool sample) => !sample && !id.startsWith('seed-');
 
   AppData _stripSecurity(AppData source) {
     final settings = source.settings;

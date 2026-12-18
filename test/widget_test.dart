@@ -34,7 +34,8 @@ void main() {
     await tester.tap(find.byKey(const Key('create-account')));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('1,245,000'), findsWidgets);
+    expect(find.textContaining('TZS 0'), findsWidgets);
+    expect(find.text('No spending yet today.'), findsOneWidget);
 
     final restarted = AppController(
       repository: AppRepository(),
@@ -45,7 +46,8 @@ void main() {
     expect(restarted.ready, isTrue);
     await tester.pumpWidget(MoneyTrackApp(controller: restarted));
     await tester.pump();
-    expect(find.textContaining('1,245,000'), findsWidgets);
+    expect(find.textContaining('TZS 0'), findsWidgets);
+    expect(find.text('No spending yet today.'), findsOneWidget);
     expect(find.text('Get Started'), findsNothing);
   });
 }

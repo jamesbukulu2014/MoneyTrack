@@ -1,4 +1,4 @@
-package com.moneytrack.finance
+package com.jamesbukulu.moneytrack
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 

@@ -15,7 +15,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.moneytrack.finance"
+    namespace = "com.jamesbukulu.moneytrack"
     compileSdk = 36
     // Plugins ask for NDK 27. It is backward compatible with the Flutter engine.
     ndkVersion = "27.0.12077973"
@@ -31,7 +31,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.moneytrack.finance"
+        applicationId = "com.jamesbukulu.moneytrack"
         minSdk = 24
         targetSdk = 36
         versionCode = flutter.versionCode

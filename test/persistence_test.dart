@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:moneytrack/core/currency.dart';
 import 'package:moneytrack/data/repository.dart';
-import 'package:moneytrack/data/seed.dart';
 import 'package:moneytrack/logic/finance.dart';
 import 'package:moneytrack/models/models.dart';
 import 'package:moneytrack/services/bill_notifier.dart';
@@ -42,7 +41,7 @@ void main() {
     expect(second.data.profile.name, 'Amina Juma');
     expect(second.data.session.page, AppPage.bills);
     expect(second.data.transactions.any((tx) => tx.note == 'Tea'), isTrue);
-    expect(totalBalance(second.data), kExpectedBalance - 5000);
+    expect(totalBalance(second.data), -5000);
   });
 
   test('an old pin is cleared and the books stay open', () async {
@@ -74,7 +73,7 @@ void main() {
     expect(second.data.settings.pinHash, isNull);
     expect(second.data.settings.biometricEnabled, isFalse);
     expect(second.data.session.tab, ShellTab.goals);
-    expect(totalBalance(second.data), kExpectedBalance);
+    expect(totalBalance(second.data), 0);
   });
 
   test('excel export and import restore the books', () async {
@@ -106,9 +105,9 @@ void main() {
     expect(second.data.settings.currencyCode, 'USD');
     expect(second.data.settings.pinEnabled, isFalse);
     expect(second.data.transactions.any((tx) => tx.note == 'Tea, "special"'), isTrue);
-    expect(totalBalance(second.data), kExpectedBalance - 5000);
-    expect(second.data.goals, isNotEmpty);
-    expect(second.data.bills, isNotEmpty);
+    expect(totalBalance(second.data), -5000);
+    expect(second.data.goals, isEmpty);
+    expect(second.data.bills, isEmpty);
   });
 
   test('logout keeps data and the next sign-in returns to it', () async {
@@ -132,7 +131,7 @@ void main() {
     await returned.enterExisting();
     expect(returned.data.session.loggedOut, isFalse);
     expect(returned.data.session.tab, ShellTab.budgets);
-    expect(totalBalance(returned.data), kExpectedBalance);
+    expect(totalBalance(returned.data), 0);
   });
 
   test('removing sample data keeps the profile and user entries', () async {

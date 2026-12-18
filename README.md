@@ -39,7 +39,7 @@ flutter build appbundle --release
 
 The bundle is `build/app/outputs/bundle/release/app-release.aab`.
 
-- Application ID: `com.moneytrack.finance` (cannot be changed after the first Play upload)
+- Application ID: `com.jamesbukulu.moneytrack` (cannot be changed after the first Play upload)
 - Version name / code: `pubspec.yaml` `version: 1.0.0+1` (name `1.0.0`, code `1`). Raise the code for every new upload.
 - minSdk 24, compileSdk 36, targetSdk 36
 - Android NDK 27.0.12077973 (install with `sdkmanager "ndk;27.0.12077973"` if it is missing)
@@ -51,8 +51,8 @@ The upload keystore is `android/app/upload-keystore.jks`. Passwords are in `andr
 
 ## Before you upload to Play Console
 
-1. Create the app in Play Console and confirm `com.moneytrack.finance` is available. If it is taken, change `applicationId` and `namespace` in `android/app/build.gradle.kts`, and the Kotlin package under `android/app/src/main/kotlin`, before the first upload.
-2. In `lib/core/publisher.dart`, set `kPublisherName` to the legal name on the Play developer account. Use the same name in `store/privacy-policy.html`, host that file at a public URL, and paste the URL into Play Console and the store listing.
+1. Upload to the Play Console app whose package name is `com.jamesbukulu.moneytrack`. That name is fixed for the listing. Do not use `com.moneytrack.finance`; that id is already taken and its AndroidX startup authority was rejected.
+2. In `lib/core/publisher.dart`, `kPublisherName` is `WeData`. Use the same name in `store/privacy-policy.html`, host that file at a public URL, and paste the URL into Play Console and the store listing.
 3. Upload `app-release.aab`. Turn on Play App Signing if Console offers it, and keep the upload keystore as the upload key.
 4. Store listing: use `store/ic_launcher_512.png` (512×512) and `store/feature_graphic_1024x500.png` (1024×500). Add phone screenshots of the welcome, home, transactions, budgets, goals, bills, reports, and settings screens.
 5. Declare the app as free. Do not add products. There are no ads.

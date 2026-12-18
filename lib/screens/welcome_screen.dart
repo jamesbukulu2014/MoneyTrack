@@ -146,7 +146,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            'Your books stay on this phone. Sample transactions are added so you can explore, and you can remove them in Settings.',
+            'Your books stay on this phone. The screens start empty, so you can add your own income, expenses, goals, and reminders.',
             style: TextStyle(color: palette.muted, height: 1.4),
           ),
           const SizedBox(height: 24),
@@ -154,10 +154,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             key: const Key('name-field'),
             controller: _name,
             textCapitalization: TextCapitalization.words,
-            decoration: const InputDecoration(
-              labelText: 'Full name',
-              border: OutlineInputBorder(),
-            ),
+            decoration: const InputDecoration(labelText: 'Full name'),
             validator: (value) {
               if (value == null || value.trim().length < 2) {
                 return 'Enter your name';
@@ -171,10 +168,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             key: const Key('email-field'),
             controller: _email,
             keyboardType: TextInputType.emailAddress,
-            decoration: const InputDecoration(
-              labelText: 'Email (optional)',
-              border: OutlineInputBorder(),
-            ),
+            decoration: const InputDecoration(labelText: 'Email (optional)'),
             validator: (value) {
               final email = value?.trim() ?? '';
               if (email.isEmpty) return null;

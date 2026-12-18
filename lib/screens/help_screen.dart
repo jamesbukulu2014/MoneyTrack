@@ -26,9 +26,9 @@ class HelpScreen extends StatelessWidget {
               'Open Settings, Data & Backup, and tap Export backup. That saves an Excel workbook. Move the .xlsx file to the new phone and tap Import backup on the welcome screen or in Data & Backup.',
         ),
         const _Faq(
-          question: 'What is the sample data?',
+          question: 'Why are the screens empty?',
           answer:
-              'A new account starts with example transactions, goals, and reminders so the screens are ready to explore. Remove them in Settings. Anything you edit is kept.',
+              'A new account starts with no transactions, goals, or reminders. Add your own from the plus button. Older example books, if this phone still has them, can be removed in Settings.',
         ),
         const _Faq(
           question: 'Which currency does MoneyTrack use?',

@@ -125,9 +125,17 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
             hintText: 'e.g. Lunch with friends',
             filled: true,
             fillColor: palette.field,
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16),
+              borderSide: BorderSide(color: palette.fieldLine, width: 1.4),
+            ),
+            focusedBorder: const OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(16)),
+              borderSide: BorderSide(color: AppColors.primary, width: 1.8),
+            ),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16),
-              borderSide: BorderSide.none,
+              borderSide: BorderSide(color: palette.fieldLine, width: 1.4),
             ),
           ),
         ),
