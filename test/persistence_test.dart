@@ -176,4 +176,28 @@ void main() {
     expect(second.money(1000), '\$1,000');
     expect(currencyFor('nope').code, 'TZS');
   });
+
+  test('an older mobile money account drops the M-Pesa label', () async {
+    final repository = AppRepository();
+    final first = AppController(
+      repository: repository,
+      notifier: NoopBillNotifier(),
+    );
+    await first.load();
+    await first.createAccount(name: 'Amina Juma', email: '');
+    expect(first.data.accountById('mpesa')?.name, 'Mobile Money');
+    final accounts = [
+      for (final account in first.data.accounts)
+        if (account.id == 'mpesa') account.copyWith(name: 'Mobile Money (M-Pesa)') else account,
+    ];
+    await repository.save(first.data.copyWith(accounts: accounts));
+
+    final second = AppController(
+      repository: repository,
+      notifier: NoopBillNotifier(),
+    );
+    await second.load();
+    expect(second.data.accountById('mpesa')?.name, 'Mobile Money');
+    expect(second.data.accounts.map((account) => account.name).join(' '), isNot(contains('M-Pesa')));
+  });
 }

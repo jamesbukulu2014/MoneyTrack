@@ -233,7 +233,7 @@ List<BillReminder> _bills(DateTime today) {
     ),
     BillReminder(
       id: 'seed-loan',
-      name: 'M-Pesa Loan',
+      name: 'Loan',
       amount: 100000,
       dueDate: nextMonthlyDate(DateTime(today.year, today.month, 5), today),
       categoryId: 'other',

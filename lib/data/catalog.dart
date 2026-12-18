@@ -3,7 +3,7 @@ import '../models/models.dart';
 const defaultAccounts = [
   LedgerAccount(
     id: 'mpesa',
-    name: 'Mobile Money (M-Pesa)',
+    name: 'Mobile Money',
     openingBalance: 0,
     iconKey: 'mpesa',
     color: 0xFF2F6FED,

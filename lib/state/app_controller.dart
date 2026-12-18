@@ -29,7 +29,7 @@ class AppController extends ChangeNotifier {
     try {
       final stored = await _repository.load();
       data = stored ?? AppData.empty();
-      final stripped = _withCatalog(_withoutSample(_stripSecurity(data)));
+      final stripped = _withCatalog(_renameMobileMoney(_withoutSample(_stripSecurity(data))));
       if (!identical(stripped, data)) {
         data = stripped;
         persist = true;
@@ -439,7 +439,9 @@ class AppController extends ChangeNotifier {
   Future<Uint8List> exportBackup() => Future.value(encodeBackup(data));
 
   Future<void> importBackup(List<int> bytes) async {
-    final imported = decodeBackup(bytes).copyWith(session: Session.fresh);
+    final imported = _withCatalog(_renameMobileMoney(decodeBackup(bytes))).copyWith(
+      session: Session.fresh,
+    );
     await _commit(imported);
   }
 
@@ -469,6 +471,16 @@ class AppController extends ChangeNotifier {
   }
 
   bool _keepEntry(String id, bool sample) => !sample && !id.startsWith('seed-');
+
+  AppData _renameMobileMoney(AppData source) {
+    final index = source.accounts.indexWhere((account) => account.id == 'mpesa');
+    if (index < 0) return source;
+    final account = source.accounts[index];
+    if (!account.name.contains('M-Pesa')) return source;
+    final accounts = [...source.accounts];
+    accounts[index] = account.copyWith(name: 'Mobile Money');
+    return source.copyWith(accounts: accounts);
+  }
 
   AppData _withCatalog(AppData source) {
     if (source.categories.isEmpty) return source;
